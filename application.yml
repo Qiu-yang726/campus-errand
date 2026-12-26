@@ -1,0 +1,60 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/campus_errand?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password:
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 3000ms
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 业务参数
+errand:
+  commission-rate: 0.10          # 平台佣金比例
+  max-running-orders: 3          # 跑腿员同时进行中订单上限
+  min-credit-score: 60           # 允许接单的最低信用分
+  withdraw-min: 10               # 提现门槛
+  recharge-min: 1
+  recharge-max: 500
+
+# 第三方大模型接口（把 key 换成自己的，或通过环境变量注入）
+ai:
+  api-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
+  api-key:
+  model: doubao-seed-2-1-turbo-260628
+  timeout-seconds: 30
+  max-tokens: 800
+  temperature: 0.7
+
+jwt:
+  secret: campus-errand-secret-key-2026
+  expire-hours: 12
+
+logging:
+  level:
+    com.campus.errand: debug
