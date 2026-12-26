@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.errand.mapper.StatMapper">
+
+    <select id="countByDay" resultType="java.lang.Long">
+        select count(*) from errand_task
+        where deleted = 0 and date(create_time) = #{day}
+    </select>
+
+    <select id="sumAmountByDay" resultType="java.math.BigDecimal">
+        select ifnull(sum(reward), 0) from errand_task
+        where deleted = 0 and status = 'finished' and date(finish_time) = #{day}
+    </select>
+
+    <select id="countOnlineRunner" resultType="java.lang.Long">
+        select count(distinct runner_id) from errand_task
+        where deleted = 0 and runner_id is not null and date(create_time) = #{day}
+    </select>
+
+    <select id="countAiSession" resultType="java.lang.Long">
+        select count(*) from ai_session where date(create_time) = #{day}
+    </select>
+
+    <select id="countPending" resultType="java.lang.Long">
+        select count(*) from errand_task where deleted = 0 and status = 'pending'
+    </select>
+
+    <select id="avgAcceptMinutes" resultType="java.lang.Double">
+        select ifnull(avg(timestampdiff(minute, create_time, accept_time)), 0)
+        from errand_task
+        where deleted = 0 and accept_time is not null and date(create_time) = #{day}
+    </select>
+
+    <select id="hourStat" resultType="java.util.Map">
+        select date_format(create_time, '%H') as hour, count(*) as total
+        from errand_task
+        where deleted = 0 and date(create_time) = #{day}
+        group by date_format(create_time, '%H')
+        order by hour
+    </select>
+
+    <select id="categoryStat" resultType="java.util.Map">
+        select c.name as name, count(t.id) as total
+        from task_category c
+        left join errand_task t on t.category_id = c.id
+             and t.deleted = 0 and date(t.create_time) = #{day}
+        where c.deleted = 0
+        group by c.id, c.name
+        order by total desc
+    </select>
+
+    <select id="runnerRank" resultType="java.util.Map">
+        select u.real_name as name, count(*) as total, ifnull(sum(t.reward), 0) as amount
+        from errand_task t
+        join sys_user u on u.id = t.runner_id
+        where t.deleted = 0 and t.status = 'finished'
+        group by t.runner_id, u.real_name
+        order by total desc
+        limit #{limit}
+    </select>
+
+    <select id="trend" resultType="java.util.Map">
+        select date_format(finish_time, '%m-%d') as day,
+               count(*) as total,
+               ifnull(sum(reward), 0) as amount
+        from errand_task
+        where deleted = 0 and status = 'finished'
+          and finish_time &gt;= date_sub(curdate(), interval #{days} day)
+        group by date_format(finish_time, '%m-%d')
+        order by day
+    </select>
+
+    <select id="statusDist" resultType="java.util.Map">
+        select status as status, count(*) as total
+        from errand_task
+        where deleted = 0
+        group by status
+    </select>
+</mapper>
