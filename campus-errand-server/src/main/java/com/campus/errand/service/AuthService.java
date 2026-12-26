@@ -7,6 +7,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.campus.errand.common.BizException;
 import com.campus.errand.dto.LoginDTO;
+import com.campus.errand.dto.RegisterDTO;
 import com.campus.errand.entity.SysOperLog;
 import com.campus.errand.entity.SysUser;
 import com.campus.errand.mapper.SysOperLogMapper;
@@ -89,6 +90,64 @@ public class AuthService {
         redisTemplate.opsForValue().set("token:" + token, String.valueOf(user.getId()),
                 12, TimeUnit.HOURS);
         saveLog(user, ip, "用户登录", "POST");
+        return buildVO(user, token);
+    }
+
+    /** 注册：验证码 -> 参数校验 -> 账号唯一性 -> BCrypt 加密落库 -> 签发令牌 */
+    public LoginVO register(RegisterDTO dto, String ip) {
+        String code = redisTemplate.opsForValue().get("captcha:" + dto.getCaptchaKey());
+        if (code == null || !code.equalsIgnoreCase(dto.getCaptchaCode())) {
+            throw new BizException("验证码错误或已过期");
+        }
+        String account = dto.getAccount().trim();
+        String password = dto.getPassword();
+        String realName = dto.getRealName() == null ? "" : dto.getRealName().trim();
+        String phone = dto.getPhone() == null ? "" : dto.getPhone().trim();
+        String role = dto.getRole().trim();
+
+        if (!account.matches("^[A-Za-z0-9_]{4,32}$")) {
+            throw new BizException("账号需为 4-32 位字母、数字或下划线");
+        }
+        if (password.length() < 6 || password.length() > 20) {
+            throw new BizException("密码长度需为 6-20 位");
+        }
+        if (!password.equals(dto.getConfirmPassword())) {
+            throw new BizException("两次输入的密码不一致");
+        }
+        if (realName.length() < 2 || realName.length() > 32) {
+            throw new BizException("真实姓名需为 2-32 个字符");
+        }
+        if (!phone.isEmpty() && !phone.matches("^1[3-9]\\d{9}$")) {
+            throw new BizException("手机号格式不正确");
+        }
+        if (!"student".equals(role) && !"runner".equals(role)) {
+            throw new BizException("仅支持注册学生或跑腿员账号");
+        }
+        Long exists = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getAccount, account));
+        if (exists != null && exists > 0) {
+            throw new BizException("该账号已被注册，请更换账号");
+        }
+
+        SysUser user = new SysUser();
+        user.setAccount(account);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRealName(realName);
+        user.setPhone(phone.isEmpty() ? null : phone);
+        user.setRole(role);
+        user.setCreditScore(90);
+        user.setBalance(BigDecimal.ZERO);
+        user.setFrozenAmount(BigDecimal.ZERO);
+        user.setStatus(1);
+        user.setCreateTime(LocalDateTime.now());
+        user.setUpdateTime(LocalDateTime.now());
+        userMapper.insert(user);
+
+        redisTemplate.delete("captcha:" + dto.getCaptchaKey());
+        String token = jwtUtil.createToken(user.getId(), user.getRole());
+        redisTemplate.opsForValue().set("token:" + token, String.valueOf(user.getId()),
+                12, TimeUnit.HOURS);
+        saveLog(user, ip, "用户注册", "POST");
         return buildVO(user, token);
     }
 

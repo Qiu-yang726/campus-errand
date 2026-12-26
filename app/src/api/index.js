@@ -1,6 +1,7 @@
 import { get, post, put } from '@/utils/request'
 
 export const login = data => post('/auth/login', data)
+export const register = data => post('/auth/register', data)
 export const getCaptcha = () => get('/auth/captcha')
 export const getMe = () => get('/auth/me')
 

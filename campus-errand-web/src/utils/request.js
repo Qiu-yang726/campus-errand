@@ -30,7 +30,8 @@ request.interceptors.response.use(
     return res.data
   },
   error => {
-    ElMessage.error(error.message || '网络异常')
+    const isTimeout = error.code === 'ECONNABORTED' || /timeout/i.test(error.message || '')
+    ElMessage.error(isTimeout ? '请求超时，请稍后重试' : (error.message || '网络异常'))
     return Promise.reject(error)
   }
 )

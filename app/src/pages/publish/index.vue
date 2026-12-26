@@ -106,8 +106,8 @@ export default {
 </script>
 
 <style scoped>
-.field { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid #f2f3f5; }
-.label { width: 170rpx; color: #606266; }
-.field input, .field textarea { flex: 1; font-size: 28rpx; }
-.picker { flex: 1; color: #303133; }
+.field { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid #f1f3f6; }
+.label { width: 170rpx; color: #6b7280; }
+.field input, .field textarea { flex: 1; font-size: 28rpx; color: #1f2329; }
+.picker { flex: 1; color: #1f2329; }
 </style>

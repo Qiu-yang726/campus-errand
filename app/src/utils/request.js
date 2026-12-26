@@ -9,6 +9,7 @@ export function request(options) {
       url: BASE_URL + options.url,
       method: options.method || 'GET',
       data: options.data || {},
+      timeout: options.timeout || 45000,
       header: {
         'Content-Type': 'application/json',
         Authorization: uni.getStorageSync('token') ? 'Bearer ' + uni.getStorageSync('token') : ''
@@ -34,7 +35,8 @@ export function request(options) {
         }
       },
       fail: err => {
-        uni.showToast({ title: '网络异常', icon: 'none' })
+        const msg = /timeout|超时/i.test(err && err.errMsg || '') ? '请求超时，请稍后重试' : '网络异常'
+        uni.showToast({ title: msg, icon: 'none' })
         reject(err)
       }
     })

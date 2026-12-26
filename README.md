@@ -90,7 +90,7 @@ campus-errand/
 
 | 模块 | 方法与路径 |
 | --- | --- |
-| 认证 | GET /api/auth/captcha、POST /api/auth/login、POST /api/auth/logout、GET /api/auth/me、PUT /api/auth/password |
+| 认证 | GET /api/auth/captcha、POST /api/auth/login、POST /api/auth/register、POST /api/auth/logout、GET /api/auth/me、PUT /api/auth/password |
 | 任务 | POST /api/task、GET /api/task/page、GET /api/task/{id}、GET /api/task/nearby、PUT /api/task/accept/{id}、PUT /api/task/cancel/{id} |
 | 订单 | GET /api/order/page、GET /api/order/{id}、GET /api/order/{id}/track、PUT /api/order/{id}/status |
 | 跑腿员 | POST /api/runner/cert、GET /api/runner/cert/mine、GET /api/runner/page、PUT /api/runner/audit |

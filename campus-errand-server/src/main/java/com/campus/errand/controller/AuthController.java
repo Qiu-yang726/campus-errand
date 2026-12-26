@@ -2,6 +2,7 @@ package com.campus.errand.controller;
 
 import com.campus.errand.common.Result;
 import com.campus.errand.dto.LoginDTO;
+import com.campus.errand.dto.RegisterDTO;
 import com.campus.errand.entity.SysUser;
 import com.campus.errand.service.AuthService;
 import com.campus.errand.util.UserContext;
@@ -34,6 +35,13 @@ public class AuthController {
     public Result<LoginVO> login(@RequestBody @Valid LoginDTO dto, HttpServletRequest request) {
         String ip = request.getRemoteAddr();
         return Result.ok(authService.login(dto, ip));
+    }
+
+    /** 注册账号并自动登录 */
+    @PostMapping("/register")
+    public Result<LoginVO> register(@RequestBody @Valid RegisterDTO dto, HttpServletRequest request) {
+        String ip = request.getRemoteAddr();
+        return Result.ok(authService.register(dto, ip));
     }
 
     /** 退出登录 */

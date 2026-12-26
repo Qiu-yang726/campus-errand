@@ -3,6 +3,7 @@ import request from '@/utils/request'
 /* 认证 */
 export const getCaptcha = () => request.get('/auth/captcha')
 export const login = data => request.post('/auth/login', data)
+export const register = data => request.post('/auth/register', data)
 export const logout = () => request.post('/auth/logout')
 export const getMe = () => request.get('/auth/me')
 export const changePassword = data => request.put('/auth/password', data)
@@ -38,7 +39,8 @@ export const pageReview = params => request.get('/review/page', { params })
 export const replyReview = (id, data) => request.put('/review/reply/' + id, data)
 
 /* AI 与统计 */
-export const aiChat = data => request.post('/ai/chat', data)
+// AI 大模型回答耗时较长，单独放宽超时时间
+export const aiChat = data => request.post('/ai/chat', data, { timeout: 45000 })
 export const aiHistory = params => request.get('/ai/history', { params })
 export const statOverview = params => request.get('/stat/overview', { params })
 export const categoryList = () => request.get('/category/list')

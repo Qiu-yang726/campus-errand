@@ -83,12 +83,12 @@ export default {
 </script>
 
 <style scoped>
-.header { background: linear-gradient(135deg, #409eff, #66b1ff); color: #fff; padding: 40rpx 30rpx; }
+.header { background: #fff; border-bottom: 1rpx solid #e8eaef; color: #1f2329; padding: 36rpx 30rpx; }
 .hello { font-size: 36rpx; font-weight: 600; }
-.header .muted { color: #e6f1ff; margin-top: 8rpx; }
-.cates { white-space: nowrap; background: #fff; padding: 16rpx 10rpx; }
+.header .muted { color: #8b93a1; margin-top: 8rpx; }
+.cates { white-space: nowrap; background: #fff; border-bottom: 1rpx solid #e8eaef; padding: 16rpx 10rpx; }
 .cate { display: inline-block; padding: 10rpx 26rpx; margin: 0 8rpx; border-radius: 30rpx;
-  background: #f2f3f5; color: #606266; font-size: 26rpx; }
-.cate.active { background: #409eff; color: #fff; }
+  background: #f6f7f9; color: #6b7280; font-size: 26rpx; }
+.cate.active { background: #eff6ff; color: #2563eb; font-weight: 500; }
 .title { font-size: 30rpx; font-weight: 600; }
 </style>

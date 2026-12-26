@@ -77,4 +77,4 @@ const reset = () => {
 onMounted(async () => { categories.value = await categoryList() })
 </script>
 
-<style scoped>.hint { color:#909399; font-size:12px; margin-left:8px; }</style>
+<style scoped>.hint { color: var(--app-muted); font-size:12px; margin-left:8px; }</style>

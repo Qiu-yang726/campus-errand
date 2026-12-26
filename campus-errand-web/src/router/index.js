@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
-  { path: '/login', component: () => import('@/views/Login.vue') },
+  { path: '/login', component: () => import('@/views/Login.vue'), meta: { public: true } },
+  { path: '/register', component: () => import('@/views/Login.vue'), meta: { public: true } },
   {
     path: '/',
     component: () => import('@/layout/Layout.vue'),
@@ -24,14 +25,15 @@ const router = createRouter({
   routes
 })
 
-// 未登录统一跳转登录页
+// 未登录统一跳转登录页，已登录访问登录/注册页自动进入首页
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
-  if (to.path !== '/login' && !token) {
-    next('/login')
-  } else {
-    next()
+  if (to.meta.public) {
+    if (token) return next('/task')
+    return next()
   }
+  if (!token) return next('/login')
+  next()
 })
 
 export default router

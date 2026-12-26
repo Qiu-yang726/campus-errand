@@ -8,12 +8,12 @@
   "globalStyle": {
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "帮帮跑",
-    "navigationBarBackgroundColor": "#409eff",
-    "backgroundColor": "#f5f7fa"
+    "navigationBarBackgroundColor": "#2563eb",
+    "backgroundColor": "#f6f7f9"
   },
   "tabBar": {
-    "color": "#909399",
-    "selectedColor": "#409eff",
+    "color": "#8b93a1",
+    "selectedColor": "#2563eb",
     "backgroundColor": "#ffffff",
     "list": [
       { "pagePath": "pages/index/index", "text": "接单大厅" },

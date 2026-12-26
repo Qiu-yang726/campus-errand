@@ -56,9 +56,9 @@
 
     <el-dialog v-model="trackVisible" title="订单轨迹" width="420px">
       <el-timeline v-if="track">
-        <el-timeline-item :timestamp="track.createTime" color="#909399">订单创建</el-timeline-item>
-        <el-timeline-item v-if="track.acceptTime" :timestamp="track.acceptTime" color="#409eff">跑腿员接单</el-timeline-item>
-        <el-timeline-item v-if="track.finishTime" :timestamp="track.finishTime" color="#67c23a">订单完成</el-timeline-item>
+        <el-timeline-item :timestamp="track.createTime" color="#9ca3af">订单创建</el-timeline-item>
+        <el-timeline-item v-if="track.acceptTime" :timestamp="track.acceptTime" color="#2563eb">跑腿员接单</el-timeline-item>
+        <el-timeline-item v-if="track.finishTime" :timestamp="track.finishTime" color="#16a34a">订单完成</el-timeline-item>
       </el-timeline>
       <el-empty v-else description="暂无轨迹" />
     </el-dialog>

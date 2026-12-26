@@ -88,9 +88,9 @@ export default {
 </script>
 
 <style scoped>
-.tabs { display: flex; background: #fff; }
-.tab { flex: 1; text-align: center; padding: 26rpx 0; color: #606266; }
-.tab.active { color: #409eff; font-weight: 600; border-bottom: 4rpx solid #409eff; }
+.tabs { display: flex; background: #fff; border-bottom: 1rpx solid #e8eaef; }
+.tab { flex: 1; text-align: center; padding: 26rpx 0; color: #8b93a1; }
+.tab.active { color: #2563eb; font-weight: 600; border-bottom: 4rpx solid #2563eb; }
 .title { font-size: 30rpx; font-weight: 600; }
-.status { font-size: 24rpx; color: #409eff; }
+.status { font-size: 24rpx; color: #2563eb; }
 </style>

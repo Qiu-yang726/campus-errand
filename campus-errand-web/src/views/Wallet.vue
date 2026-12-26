@@ -26,7 +26,7 @@
         </el-table-column>
         <el-table-column prop="amount" label="变动金额" width="120">
           <template #default="{ row }">
-            <span :style="{ color: row.amount > 0 ? '#67c23a' : '#f56c6c' }">{{ row.amount }}</span>
+            <span :style="{ color: row.amount > 0 ? '#16a34a' : '#dc2626' }">{{ row.amount > 0 ? '+' : '' }}{{ row.amount }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="balance" label="变动后余额" width="120" />
@@ -109,4 +109,4 @@ loadSummary()
 load()
 </script>
 
-<style scoped>.hint { color:#909399; font-size:12px; line-height:1.6; }</style>
+<style scoped>.hint { color: var(--app-muted); font-size:12px; line-height:1.6; }</style>
